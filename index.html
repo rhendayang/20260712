@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f47b20">
+  <title>中華健言社 100 期會外會｜活動報名</title>
+
+  <style>
+    :root {
+      --orange: #f47b20;
+      --orange-dark: #d95f08;
+      --orange-light: #fff2e8;
+      --white: #ffffff;
+      --text: #2f2f2f;
+      --muted: #777777;
+      --border: #eaded5;
+      --background: #fff8f3;
+      --danger: #d93025;
+      --shadow: 0 12px 32px rgba(172, 85, 26, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #ffe4cf 0, transparent 34%),
+        linear-gradient(180deg, #fff9f5 0%, #fff3ea 100%);
+      font-family:
+        "Noto Sans TC",
+        "PingFang TC",
+        "Microsoft JhengHei",
+        Arial,
+        sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 24px;
+      color: var(--white);
+      background: linear-gradient(135deg, #ff922f 0%, var(--orange) 55%, #dc620a 100%);
+      border-radius: 24px 24px 12px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      content: "";
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero::before {
+      width: 160px;
+      height: 160px;
+      top: -80px;
+      right: -40px;
+    }
+
+    .hero::after {
+      width: 90px;
+      height: 90px;
+      right: 70px;
+      bottom: -55px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--orange-dark);
+      background: var(--white);
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 6vw, 2.25rem);
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 1rem;
+      opacity: 0.94;
+    }
+
+    .event-info {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: start;
+      gap: 8px;
+    }
+
+    .info-icon {
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 1px;
+      font-size: 0.8rem;
+      opacity: 0.82;
+    }
+
+    .info-value {
+      display: block;
+      font-weight: 700;
+    }
+
+    .form-card {
+      margin-top: 14px;
+      padding: 26px 22px;
+      background: var(--white);
+      border: 1px solid rgba(244, 123, 32, 0.13);
+      border-radius: 12px 12px 24px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-title {
+      margin: 0;
+      color: var(--orange-dark);
+      font-size: 1.35rem;
+    }
+
+    .required-note {
+      margin: 3px 0 22px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    input::placeholder {
+      color: #aaa19a;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(244, 123, 32, 0.12);
+    }
+
+    input:user-invalid,
+    select:user-invalid {
+      border-color: var(--danger);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .radio-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-height: auto;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 10px;
+      font-weight: 700;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      transition: 0.2s ease;
+    }
+
+    .radio-option input:checked + .radio-box {
+      color: var(--orange-dark);
+      background: var(--orange-light);
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(244, 123, 32, 0.1);
+    }
+
+    .radio-option input:focus-visible + .radio-box {
+      outline: 3px solid rgba(244, 123, 32, 0.25);
+      outline-offset: 2px;
+    }
+
+    .privacy-box {
+      margin: 4px 0 22px;
+      padding: 14px 16px;
+      color: #6d4a33;
+      background: var(--orange-light);
+      border-left: 4px solid var(--orange);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 18px;
+      color: var(--white);
+      background: linear-gradient(135deg, #ff8b31, var(--orange-dark));
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(217, 95, 8, 0.25);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        opacity 0.15s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(217, 95, 8, 0.3);
+    }
+
+    .submit-button:active {
+      transform: translateY(1px);
+    }
+
+    .submit-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .success-message {
+      display: none;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-icon {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      place-items: center;
+      color: var(--white);
+      background: var(--orange);
+      border-radius: 50%;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+
+    .success-message h2 {
+      margin: 0 0 8px;
+      color: var(--orange-dark);
+    }
+
+    .success-message p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .back-button {
+      margin-top: 22px;
+      padding: 10px 20px;
+      color: var(--orange-dark);
+      background: var(--white);
+      border: 1.5px solid var(--orange);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 0 0 32px;
+      }
+
+      .hero,
+      .form-card {
+        border-radius: 0;
+      }
+
+      .hero {
+        padding: 26px 20px;
+      }
+
+      .form-card {
+        margin-top: 0;
+        padding: 24px 18px 30px;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="event-title">
+      <div class="hero-content">
+        <span class="badge">活動報名</span>
+        <h1 id="event-title">中華健言社<br>100 期會外會</h1>
+        <p class="subtitle">歡迎各社夥伴一同參與，共度充實美好的一天！</p>
+
+        <div class="event-info">
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">📅</div>
+            <div>
+              <span class="info-label">活動日期</span>
+              <span class="info-value">2026 年 10 月 10 日（六）09:00–16:00</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">📍</div>
+            <div>
+              <span class="info-label">活動地點</span>
+              <span class="info-value">新城風糖休閒園區</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">💳</div>
+            <div>
+              <span class="info-label">活動費用</span>
+              <span class="info-value">會員 550 元／非會員 700 元（含保險）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <div id="formArea">
+        <h2 class="form-title">填寫報名資料</h2>
+        <p class="required-note">
+          標示 <span class="required">*</span> 的欄位皆為必填。
+        </p>
+
+        <form id="registrationForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="name">
+              姓名 <span class="required">*</span>
+            </label>
+            <input
+              id="name"
+              name="姓名"
+              type="text"
+              autocomplete="name"
+              placeholder="請輸入真實姓名"
+              maxlength="30"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone">
+              手機 <span class="required">*</span>
+            </label>
+            <input
+              id="phone"
+              name="手機"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              placeholder="例如：0912345678"
+              pattern="09[0-9]{8}"
+              maxlength="10"
+              required
+            >
+            <span class="hint">請輸入 10 碼台灣手機號碼。</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="idNumber">
+              身分證字號 <span class="required">*</span>
+            </label>
+            <input
+              id="idNumber"
+              name="身分證字號"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              placeholder="例如：A123456789"
+              pattern="[A-Za-z][12][0-9]{8}"
+              minlength="10"
+              maxlength="10"
+              autocapitalize="characters"
+              required
+            >
+            <span class="hint">僅供本次活動保險投保使用。</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="club">
+              所屬社團 <span class="required">*</span>
+            </label>
+            <select id="club" name="所屬社團" required>
+              <option value="" selected disabled>請選擇所屬社團</option>
+              <option value="諄言社">諄言社</option>
+              <option value="三重社">三重社</option>
+              <option value="三峽社">三峽社</option>
+              <option value="鶯歌社">鶯歌社</option>
+              <option value="竹北社">竹北社</option>
+              <option value="新竹社">新竹社</option>
+              <option value="中壢社">中壢社</option>
+              <option value="湖口社">湖口社</option>
+            </select>
+          </div>
+
+          <fieldset class="field" style="border: 0; padding: 0;">
+            <legend class="field-label">
+              餐點選擇 <span class="required">*</span>
+            </legend>
+
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="餐點" value="葷食" required>
+                <span class="radio-box">🍱 葷食</span>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="餐點" value="素食" required>
+                <span class="radio-box">🥗 素食</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="privacy-box">
+            您所填寫的個人資料僅供活動聯繫、身分確認及保險投保使用。
+          </div>
+
+          <button class="submit-button" type="submit">
+            確認送出報名
+          </button>
+        </form>
+      </div>
+
+      <div id="successMessage" class="success-message" role="status" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>報名資料已送出</h2>
+        <p>感謝您的報名，期待活動當天與您見面！</p>
+        <button id="backButton" class="back-button" type="button">
+          返回報名表
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      中華健言社 100 期會外會
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const formArea = document.getElementById("formArea");
+    const successMessage = document.getElementById("successMessage");
+    const backButton = document.getElementById("backButton");
+    const phoneInput = document.getElementById("phone");
+    const idNumberInput = document.getElementById("idNumber");
+
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    idNumberInput.addEventListener("input", () => {
+      idNumberInput.value = idNumberInput.value
+        .replace(/[^A-Za-z0-9]/g, "")
+        .toUpperCase()
+        .slice(0, 10);
+    });
+
+    function validateTaiwanId(id) {
+      const value = id.toUpperCase();
+      const cityCodes = {
+        A: 10, B: 11, C: 12, D: 13, E: 14, F: 15,
+        G: 16, H: 17, I: 34, J: 18, K: 19, L: 20,
+        M: 21, N: 22, O: 35, P: 23, Q: 24, R: 25,
+        S: 26, T: 27, U: 28, V: 29, W: 32, X: 30,
+        Y: 31, Z: 33
+      };
+
+      if (!/^[A-Z][12]\d{8}$/.test(value)) {
+        return false;
+      }
+
+      const code = cityCodes[value[0]];
+      const numbers = String(code) + value.slice(1);
+      const weights = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
+
+      const sum = numbers
+        .split("")
+        .reduce((total, number, index) => {
+          return total + Number(number) * weights[index];
+        }, 0);
+
+      return sum % 10 === 0;
+    }
+
+    idNumberInput.addEventListener("blur", () => {
+      const value = idNumberInput.value.trim();
+
+      if (value && !validateTaiwanId(value)) {
+        idNumberInput.setCustomValidity("請輸入正確的身分證字號。");
+      } else {
+        idNumberInput.setCustomValidity("");
+      }
+    });
+
+    idNumberInput.addEventListener("input", () => {
+      idNumberInput.setCustomValidity("");
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const idValue = idNumberInput.value.trim();
+
+      if (!validateTaiwanId(idValue)) {
+        idNumberInput.setCustomValidity("請輸入正確的身分證字號。");
+      } else {
+        idNumberInput.setCustomValidity("");
+      }
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      /*
+        串接後端時，可在此處使用 fetch() 傳送資料，例如：
+
+        const formData = new FormData(form);
+
+        fetch("您的報名資料接收網址", {
+          method: "POST",
+          body: formData
+        });
+      */
+
+      formArea.style.display = "none";
+      successMessage.classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    backButton.addEventListener("click", () => {
+      successMessage.classList.remove("show");
+      formArea.style.display = "block";
+      form.reset();
+      document.getElementById("name").focus();
+    });
+  </script>
+</body>
+</html>
